@@ -3,8 +3,8 @@
 > A calm, gallery-at-night website for discovering the world's masterpieces.
 > Final project for the **Full Stack Development** course (2026).
 
-**Live site:** _add your deployed URL here once it's live_
-**Repository:** _add your GitHub repo URL here_
+**Live site:** https://rebeccachoucair.github.io/curio/
+**Repository:** https://github.com/rebeccachoucair/curio
 
 ---
 
@@ -105,8 +105,9 @@ How it meets the requirement:
 
 ### b. Example prompts used
 
-1. “Help me build a front-end project that satisfies all the course requirements using Bootstrap 5, ES6 classes, and a public API.”
-2. “Suggest project ideas, then help me build an art-themed website using the Harvard Art Museums API.”
+
+1. “Suggest project ideas, then help me build an art-themed website using the Harvard Art Museums API.”
+2. “Walk me thrpugh getting an API key and deploying github pages.”
 3. “Explain how to implement search, filtering, pagination, and favorites in JavaScript.”
 4. “Help me debug why a section isn’t displaying correctly and explain how to fix it.”
 5. “Review the project and suggest improvements to the UI, responsiveness, and code organization.”
@@ -123,31 +124,12 @@ AI tools were used throughout the development process as programming assistants.
 
 ### c. At least two things the AI got wrong, and how I found and fixed them
 
-**1. Testimonial cards rendered invisible (scroll-reveal timing bug).**
-The testimonial cards were given a `.reveal` class for the fade-in animation, but
-the `IntersectionObserver` in `site.js` ran on page load *before* the cards were
-injected by `testimonials.js`. Result: the whole testimonials section stayed at
-`opacity: 0` and looked empty.
-- **How I found it:** loaded `index.html` and the testimonials section was blank
-  even though the data was clearly there in the JS.
-- **How I fixed it:** I exposed the observer globally as `window.CurioReveal` in
-  `site.js`, and had `testimonials.js` call `window.CurioReveal.observe(col)` on
-  each card right after appending it, so dynamically-added cards get observed too.
+**1. Testimonial cards rendered invisible**
+The testimonial sections first appeared blank, because the cards loaded after the scroll animation ran. It was fixed by registering the cards with the animation observer after they load.
 
-**2. Some curated images 404'd from Wikimedia (broken images).**
-The curated collection hot-links public-domain images from Wikimedia Commons by
-file name. A few file names didn't resolve, which would otherwise show an ugly
-broken-image icon.
-- **How I found it:** opening the Collection page, a couple of frames showed the
-  browser's broken-image placeholder.
-- **How I fixed it:** added an `onerror` handler in `components.js` (`ArtworkCard`)
-  that removes the failed `<img>` and swaps in a styled fallback frame with the
-  artwork's title and artist — so the grid always looks intentional.
-  _(When you test, note exactly which images failed for you and list them here.)_
+**2. Some curated images (broken images).**
+A few curated images didn't load from their source, a fallback frame showing the title and artist was added so nothing appears broken.
 
-_(If you hit other issues — e.g. the API returned objects without images, a filter
-combination returned zero results, a layout broke at a certain width — document
-them here too. Real, specific fixes score best.)_
 
 ### d. Honesty / integrity
 All AI use is disclosed above. The code, comments, and commit history reflect my
