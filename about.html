@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Contact — Curio</title>
+  <meta name="description" content="About the Curio project and how it was built, plus a contact form." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg curio-nav sticky-top">
+    <div class="container shell">
+      <a class="navbar-brand curio-brand" href="index.html">Curio<span class="dot">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+          <li class="nav-item"><a class="nav-link" href="collection.html">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="section section--tight" style="background:var(--prussian);color:var(--plaster);">
+    <div class="shell">
+      <span class="eyebrow" style="color:var(--brass-soft);">About the project</span>
+      <h1 class="section-title" style="color:#fff;">Why I built Curio</h1>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="shell">
+      <div class="row g-5">
+        <div class="col-lg-7 reveal">
+          <p class="lead">
+            Curio is my final project for the Full Stack Development course. I wanted a way
+            to look at art that felt calm and deliberate — closer to a quiet evening in a
+            museum than a page of search results.
+          </p>
+          <p style="color:var(--stone);">
+            The site is built entirely with front-end technologies: semantic HTML5,
+            hand-written CSS3, Bootstrap 5 for layout and components, and vanilla
+            JavaScript organised into ES6 classes — no jQuery. It pulls live data from the
+            Harvard Art Museums API and pairs it with a curated wall of eighteen
+            public-domain masterpieces I selected and described myself.
+          </p>
+
+          <span class="eyebrow" style="margin-top:1.5rem;">Built with</span>
+          <ul style="color:var(--stone);line-height:2;list-style:none;padding:0;margin-top:.5rem;">
+            <li>— <strong>HTML5</strong> with semantic structure</li>
+            <li>— <strong>CSS3</strong>, hand-written, with Flexbox layouts</li>
+            <li>— <strong>Bootstrap 5</strong> for the navbar, grid &amp; cards</li>
+            <li>— <strong>JavaScript (ES6 classes)</strong> for all interactivity</li>
+            <li>— <strong>Harvard Art Museums API</strong> for live collection data</li>
+          </ul>
+        </div>
+
+        <!-- ===== Contact form (real-time validation) ===== -->
+        <div class="col-lg-5 reveal">
+          <div class="form-card">
+            <span class="eyebrow">Get in touch</span>
+            <h2 style="font-size:1.6rem;margin:.3rem 0 1.2rem;">Send a note</h2>
+            <form id="contactForm" novalidate>
+              <div class="field">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" />
+                <div class="field__error" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@example.com" />
+                <div class="field__error" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="What's on your mind?"></textarea>
+                <div class="field__error" aria-live="polite"></div>
+              </div>
+              <button type="submit" class="btn-brass" style="width:100%;justify-content:center;">Send message</button>
+              <div class="form-success" id="formSuccess" role="status" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="curio-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Curio<span style="color:var(--brass)">.</span></div>
+          <p style="max-width:34ch;margin:.6rem 0 0;color:#A8A49B;">
+            A student project for the Full Stack Development course — built with HTML5,
+            hand-written CSS3, Bootstrap 5 and vanilla ES6.
+          </p>
+        </div>
+        <div>
+          <strong style="color:#fff;display:block;margin-bottom:.6rem;">Explore</strong>
+          <a href="index.html" style="display:block;">Home</a>
+          <a href="explore.html" style="display:block;">Explore the archive</a>
+          <a href="collection.html" style="display:block;">Curated collection</a>
+          <a href="about.html" style="display:block;">About &amp; contact</a>
+        </div>
+        <div>
+          <strong style="color:#fff;display:block;margin-bottom:.6rem;">Data</strong>
+          <a href="https://harvardartmuseums.org" target="_blank" rel="noopener" style="display:block;">Harvard Art Museums</a>
+          <a href="https://www.harvardartmuseums.org/collections/api" target="_blank" rel="noopener" style="display:block;">Collections API</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> Curio · Built by Rebecca Choucair</span>
+        <span>Artwork data &amp; records courtesy of the Harvard Art Museums.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

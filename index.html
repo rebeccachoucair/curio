@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curio — Discover the world's masterpieces</title>
+  <meta name="description" content="Curio is an art-discovery site: browse the Harvard Art Museums collection and explore 18 hand-picked masterpieces across six centuries." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Bootstrap 5 (CDN) — required by the brief, used for navbar, grid & cards -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Fraunces (display) + Hanken Grotesk (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Hand-written CSS3 -->
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== Consistent navbar (Bootstrap) — identical on every page ===== -->
+  <nav class="navbar navbar-expand-lg curio-nav sticky-top">
+    <div class="container shell">
+      <a class="navbar-brand curio-brand" href="index.html">Curio<span class="dot">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+          <li class="nav-item"><a class="nav-link" href="collection.html">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <div class="shell hero__inner">
+      <span class="eyebrow hero__eyebrow">An art-discovery project</span>
+      <h1>Walk the gallery<br />after <em>closing time.</em></h1>
+      <p class="hero__lead">
+        Curio brings the world's masterpieces into one quiet, well-lit room — search
+        the Harvard Art Museums' collection of 200,000+ objects, or wander a curated
+        wall of eighteen works that changed how we see.
+      </p>
+      <div class="hero__actions">
+        <a href="explore.html" class="btn-brass btn-brass--light">Explore the collection →</a>
+        <a href="collection.html" class="btn-brass btn-brass--light">See the curated 18</a>
+      </div>
+      <div class="hero__rule"></div>
+      <div class="hero__meta">
+        <div><span class="num">200k+</span><span class="lbl">Objects via API</span></div>
+        <div><span class="num">18</span><span class="lbl">Curated masterpieces</span></div>
+        <div><span class="num">6</span><span class="lbl">Centuries of art</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Intro ===== -->
+  <section class="section">
+    <div class="shell">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <span class="eyebrow">Why Curio</span>
+          <h2 class="section-title">Most art lives behind a search bar. Here it lives on a wall.</h2>
+          <p class="lead">
+            Search engines bury paintings in tabs and ads. Curio borrows the logic of a
+            real museum instead: every work gets a frame, a spotlight, and a printed
+            placard — title, maker, date, medium — so browsing feels like looking, not scrolling.
+          </p>
+        </div>
+        <div class="col-lg-6 reveal">
+          <blockquote class="featured-quote">
+            “I dream of painting and then I paint my dream.”
+            <cite class="featured-cite">— Vincent van Gogh</cite>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section class="section section--tight" style="background:var(--bone); border-block:1px solid var(--line);">
+    <div class="shell">
+      <span class="eyebrow">How it works</span>
+      <h2 class="section-title" style="margin-bottom:2rem;">Three ways in</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step__n">01</span>
+          <h3>Search the archive</h3>
+          <p>Query the live Harvard Art Museums API by keyword, filter by type, and page through results with loading and empty states handled cleanly.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step__n">02</span>
+          <h3>Browse the curated wall</h3>
+          <p>Eighteen public-domain masterpieces, hand-selected and described, filterable by movement from Renaissance to Expressionism.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step__n">03</span>
+          <h3>Read every placard</h3>
+          <p>Each work is captioned like a museum label and links back to its source record, so nothing is unattributed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS  ★ UNIQUE REQUIREMENT (Bootstrap cards) ★ ===== -->
+  <section class="section testimonials" id="testimonials">
+    <div class="shell">
+      <span class="eyebrow">From the visitors' book</span>
+      <h2 class="section-title">What people say about Curio</h2>
+      <p class="lead" style="margin-bottom:2.5rem;">
+        Built for students, teachers, and the endlessly curious. Here's how a few of them use it.
+      </p>
+      <!-- Cards are generated as Bootstrap .card components by testimonials.js -->
+      <div id="testimonialGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="section">
+    <div class="shell text-center reveal">
+      <span class="eyebrow" style="justify-content:center;">Start looking</span>
+      <h2 class="section-title">The collection is open.</h2>
+      <p class="lead" style="margin:0 auto 1.8rem;">No ticket, no queue. Just you and a few hundred thousand works of art.</p>
+      <a href="explore.html" class="btn-brass">Enter the gallery →</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer (identical on every page) ===== -->
+  <footer class="curio-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Curio<span style="color:var(--brass)">.</span></div>
+          <p style="max-width:34ch;margin:.6rem 0 0;color:#A8A49B;">
+            A student project for the Full Stack Development course — built with HTML5,
+            hand-written CSS3, Bootstrap 5 and vanilla ES6.
+          </p>
+        </div>
+        <div>
+          <strong style="color:#fff;display:block;margin-bottom:.6rem;">Explore</strong>
+          <a href="index.html" style="display:block;">Home</a>
+          <a href="explore.html" style="display:block;">Explore the archive</a>
+          <a href="collection.html" style="display:block;">Curated collection</a>
+          <a href="about.html" style="display:block;">About &amp; contact</a>
+        </div>
+        <div>
+          <strong style="color:#fff;display:block;margin-bottom:.6rem;">Data</strong>
+          <a href="https://harvardartmuseums.org" target="_blank" rel="noopener" style="display:block;">Harvard Art Museums</a>
+          <a href="https://www.harvardartmuseums.org/collections/api" target="_blank" rel="noopener" style="display:block;">Collections API</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> Curio · Built by Rebecca Choucair</span>
+        <span>Artwork data &amp; records courtesy of the Harvard Art Museums.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS bundle (navbar toggle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Site scripts -->
+  <script src="js/site.js"></script>
+  <script src="js/testimonials.js"></script>
+</body>
+</html>
